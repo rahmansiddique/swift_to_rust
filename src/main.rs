@@ -2,7 +2,7 @@
 //! This file is also your playground: try things here and run them.
 
 use swift_to_rust::lesson1_structs_enums::{Priority, Track};
-use swift_to_rust::lesson2_optionals::{email_greeting, greeting, User};
+use swift_to_rust::lesson2_optionals::{User, email_greeting, greeting};
 use swift_to_rust::lesson3_traits::{MediaItem, Video};
 use swift_to_rust::lesson4_errors::login_message;
 use swift_to_rust::lesson5_ownership::{double_all, shout};
@@ -12,7 +12,12 @@ fn main() {
 
     // Lesson 1: structs and enums
     let track = Track::new("Clair de Lune", "Debussy", 303);
-    println!("1. {} by {} ({})", track.title, track.artist, track.formatted_duration());
+    println!(
+        "1. {} by {} ({})",
+        track.title,
+        track.artist,
+        track.formatted_duration()
+    );
     println!("   Priority::High is {}", Priority::High.emoji());
 
     // Lesson 2: optionals
@@ -23,7 +28,10 @@ fn main() {
     println!("   {}", email_greeting(&user));
 
     // Lesson 3: traits
-    let video = Video { title: "WWDC Recap".to_string(), seconds: 754 };
+    let video = Video {
+        title: "WWDC Recap".to_string(),
+        seconds: 754,
+    };
     println!("3. {}", video.summary());
 
     // Lesson 4: errors

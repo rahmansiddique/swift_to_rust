@@ -113,8 +113,14 @@ mod tests {
     #[test]
     fn example_login() {
         assert_eq!(login_message("sam", "correct-horse"), "Welcome!");
-        assert_eq!(login_message(" ", "correct-horse"), "Login failed: username is empty");
-        assert_eq!(login_message("sam", "short"), "Login failed: password needs 8+ characters");
+        assert_eq!(
+            login_message(" ", "correct-horse"),
+            "Login failed: username is empty"
+        );
+        assert_eq!(
+            login_message("sam", "short"),
+            "Login failed: password needs 8+ characters"
+        );
     }
 
     #[test]
@@ -128,11 +134,20 @@ mod tests {
 
     #[test]
     fn ex4_2_parse_member() {
-        assert_eq!(parse_member("Alice, 30"), Ok(Member { name: "Alice".into(), age: 30 }));
+        assert_eq!(
+            parse_member("Alice, 30"),
+            Ok(Member {
+                name: "Alice".into(),
+                age: 30
+            })
+        );
         assert_eq!(parse_member(" , 30"), Err(ParseError::MissingField("name")));
         assert_eq!(parse_member("Alice"), Err(ParseError::MissingField("age")));
         assert_eq!(parse_member("Bob, 7"), Err(ParseError::TooYoung(7)));
-        assert_eq!(parse_member("Bob, x"), Err(ParseError::InvalidAge("x".into())));
+        assert_eq!(
+            parse_member("Bob, x"),
+            Err(ParseError::InvalidAge("x".into()))
+        );
     }
 
     #[test]
@@ -140,11 +155,20 @@ mod tests {
         assert_eq!(
             parse_all(&["Alice, 30", "Bob, 41"]),
             Ok(vec![
-                Member { name: "Alice".into(), age: 30 },
-                Member { name: "Bob".into(), age: 41 },
+                Member {
+                    name: "Alice".into(),
+                    age: 30
+                },
+                Member {
+                    name: "Bob".into(),
+                    age: 41
+                },
             ])
         );
-        assert_eq!(parse_all(&["Alice, 30", "Kid, 5", "Nope"]), Err(ParseError::TooYoung(5)));
+        assert_eq!(
+            parse_all(&["Alice, 30", "Kid, 5", "Nope"]),
+            Err(ParseError::TooYoung(5))
+        );
         assert_eq!(parse_all(&[]), Ok(vec![]));
     }
 }

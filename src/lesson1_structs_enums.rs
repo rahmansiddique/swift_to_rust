@@ -41,7 +41,11 @@ impl Track {
     /// Swift: a computed property `var formattedDuration: String { ... }`.
     /// `&self` means "borrow self read-only", like a non-`mutating` method.
     pub fn formatted_duration(&self) -> String {
-        format!("{}:{:02}", self.duration_seconds / 60, self.duration_seconds % 60)
+        format!(
+            "{}:{:02}",
+            self.duration_seconds / 60,
+            self.duration_seconds % 60
+        )
     }
 }
 
@@ -79,8 +83,8 @@ impl Priority {
 pub enum LoadState {
     Idle,
     Loading,
-    Loaded(Vec<String>),          // Swift `[String]` → Rust `Vec<String>`
-    Failed { message: String },   // named associated value
+    Loaded(Vec<String>),        // Swift `[String]` → Rust `Vec<String>`
+    Failed { message: String }, // named associated value
 }
 
 impl LoadState {
@@ -93,14 +97,24 @@ impl LoadState {
     /// Hint: `match self { LoadState::Loaded(items) => ..., LoadState::Failed { message } => ..., ... }`
     /// and `format!("Error: {message}")` works like Swift's `"Error: \(message)"`.
     pub fn description(&self) -> String {
-        todo!("Exercise 1.1")
+        match self {
+            LoadState::Idle => "Idle".to_string(),
+            LoadState::Loading => "Loading…".to_string(),
+            LoadState::Loaded(items) => Self::loaded_state_string(items),
+            LoadState::Failed { message } => format!("Error: {message}"),
+        }
+    }
+
+    fn loaded_state_string(items: &Vec<String>) -> String {
+        let word = if items.len() != 1 { "items" } else { "item" };
+        format!("Loaded {} {}", items.len(), word)
     }
 
     /// **Exercise 1.2**: `true` for `Loaded` or `Failed`, `false` otherwise.
     ///
     /// Hint: in a `match`, `A | B => ...` matches either case, and `_` is Swift's `default`.
     pub fn is_finished(&self) -> bool {
-        todo!("Exercise 1.2")
+        matches!(self, LoadState::Loaded(_) | LoadState::Failed { .. })
     }
 }
 
@@ -110,7 +124,7 @@ impl LoadState {
 /// Hint: Rust iterators look a lot like Swift's: `.iter()`, `.map(...)`, `.sum()`.
 /// Closures: Swift `{ $0.durationSeconds }` → Rust `|t| t.duration_seconds`.
 pub fn playlist_duration(tracks: &[Track]) -> u32 {
-    todo!("Exercise 1.3")
+    tracks.iter().map(|t| t.duration_seconds).sum()
 }
 
 /// **Exercise 1.4**: titles of every track by `artist`, in the original order.
@@ -119,7 +133,16 @@ pub fn playlist_duration(tracks: &[Track]) -> u32 {
 /// Hint: `.filter(...)`, `.map(...)`, then `.collect()` to build the `Vec`.
 /// You'll need `.clone()` on the title, because the Vec must own its Strings.
 pub fn titles_by(tracks: &[Track], artist: &str) -> Vec<String> {
-    todo!("Exercise 1.4")
+    tracks
+        .iter()
+        .filter_map(|t| {
+            if t.artist == artist {
+                Some(t.title.clone())
+            } else {
+                None
+            }
+        })
+        .collect()
 }
 
 // ───────────────────────────── Tests ─────────────────────────────
@@ -146,14 +169,20 @@ mod tests {
     fn ex1_1_description() {
         assert_eq!(LoadState::Idle.description(), "Idle");
         assert_eq!(LoadState::Loading.description(), "Loading…");
-        assert_eq!(LoadState::Loaded(vec!["a".into()]).description(), "Loaded 1 item");
+        assert_eq!(
+            LoadState::Loaded(vec!["a".into()]).description(),
+            "Loaded 1 item"
+        );
         assert_eq!(
             LoadState::Loaded(vec!["a".into(), "b".into(), "c".into()]).description(),
             "Loaded 3 items"
         );
         assert_eq!(LoadState::Loaded(vec![]).description(), "Loaded 0 items");
         assert_eq!(
-            LoadState::Failed { message: "Offline".into() }.description(),
+            LoadState::Failed {
+                message: "Offline".into()
+            }
+            .description(),
             "Error: Offline"
         );
     }
@@ -163,7 +192,12 @@ mod tests {
         assert!(!LoadState::Idle.is_finished());
         assert!(!LoadState::Loading.is_finished());
         assert!(LoadState::Loaded(vec![]).is_finished());
-        assert!(LoadState::Failed { message: "x".into() }.is_finished());
+        assert!(
+            LoadState::Failed {
+                message: "x".into()
+            }
+            .is_finished()
+        );
     }
 
     #[test]

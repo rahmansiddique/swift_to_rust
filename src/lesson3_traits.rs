@@ -121,16 +121,27 @@ mod tests {
     use super::*;
 
     fn article(words: u32) -> Article {
-        Article { title: "Ownership 101".into(), author: "Ferris".into(), word_count: words }
+        Article {
+            title: "Ownership 101".into(),
+            author: "Ferris".into(),
+            word_count: words,
+        }
     }
 
     fn podcast(title: &str, minutes: u32) -> Podcast {
-        Podcast { title: title.into(), host: "Host".into(), minutes }
+        Podcast {
+            title: title.into(),
+            host: "Host".into(),
+            minutes,
+        }
     }
 
     #[test]
     fn example_video() {
-        let v = Video { title: "WWDC Recap".into(), seconds: 61 };
+        let v = Video {
+            title: "WWDC Recap".into(),
+            seconds: 61,
+        };
         assert_eq!(v.minutes(), 2);
         assert_eq!(v.summary(), "WWDC Recap (2 min)");
     }
@@ -141,7 +152,10 @@ mod tests {
         assert_eq!(article(1001).minutes(), 6);
         assert_eq!(article(0).minutes(), 1);
         assert_eq!(article(1000).title(), "Ownership 101");
-        assert_eq!(article(1000).summary(), "Ownership 101 by Ferris (5 min read)");
+        assert_eq!(
+            article(1000).summary(),
+            "Ownership 101 by Ferris (5 min read)"
+        );
     }
 
     #[test]
@@ -155,7 +169,10 @@ mod tests {
     #[test]
     fn ex3_3_total_minutes() {
         let items: Vec<Box<dyn MediaItem>> = vec![
-            Box::new(Video { title: "V".into(), seconds: 120 }),
+            Box::new(Video {
+                title: "V".into(),
+                seconds: 120,
+            }),
             Box::new(article(400)),
             Box::new(podcast("P", 30)),
         ];
@@ -165,7 +182,11 @@ mod tests {
 
     #[test]
     fn ex3_4_longest() {
-        let pods = vec![podcast("Short", 10), podcast("Long", 90), podcast("Mid", 40)];
+        let pods = vec![
+            podcast("Short", 10),
+            podcast("Long", 90),
+            podcast("Mid", 40),
+        ];
         assert_eq!(longest(&pods).map(|p| p.title()), Some("Long".to_string()));
         let none: Vec<Podcast> = vec![];
         assert!(longest(&none).is_none());

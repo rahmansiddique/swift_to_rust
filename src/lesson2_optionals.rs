@@ -36,7 +36,10 @@ pub struct User {
 impl User {
     /// `..Default::default()` fills the remaining fields with `None`.
     pub fn new(name: &str) -> Self {
-        User { name: name.to_string(), ..Default::default() }
+        User {
+            name: name.to_string(),
+            ..Default::default()
+        }
     }
 }
 
