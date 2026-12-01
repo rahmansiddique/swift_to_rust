@@ -70,7 +70,8 @@ pub fn email_greeting(user: &User) -> String {
 /// Swift: `user.nickname ?? user.name`
 /// Hint: `.clone()` the Option, then `.unwrap_or(...)` or `.unwrap_or_else(|| ...)`.
 pub fn display_name(user: &User) -> String {
-    todo!("Exercise 2.1")
+    let display_name = user.nickname.clone();
+    display_name.unwrap_or_else(|| user.name.to_string())
 }
 
 /// **Exercise 2.2**: the part of the email after `@`, e.g. `"sam@example.com"` → `"example.com"`.
@@ -80,7 +81,9 @@ pub fn display_name(user: &User) -> String {
 /// Hint: in a function returning `Option`, `x?` means "unwrap, or return None now".
 /// `user.email.as_ref()?` gives you a `&String`; `.split_once('@')` returns `Option<(&str, &str)>`.
 pub fn email_domain(user: &User) -> Option<String> {
-    todo!("Exercise 2.2")
+    let user_email = user.email.as_ref()?;
+    let (_, domain) = user_email.split_once('@')?;
+    Some(domain.to_string())
 }
 
 /// **Exercise 2.3**: the manager's name, if there is a manager.
@@ -88,7 +91,8 @@ pub fn email_domain(user: &User) -> Option<String> {
 /// Swift: `user.manager?.name`
 /// Hint: `.as_ref()` turns `&Option<Box<User>>` into `Option<&Box<User>>`, then `.map(...)`.
 pub fn manager_name(user: &User) -> Option<String> {
-    todo!("Exercise 2.3")
+    let manager = user.manager.as_ref();
+    manager.map(|f| f.name.clone())
 }
 
 /// **Exercise 2.4**: the manager's manager's name.
@@ -96,7 +100,8 @@ pub fn manager_name(user: &User) -> Option<String> {
 /// Swift: `user.manager?.manager?.name`
 /// Hint: chain `?` twice, the same way you did in 2.2.
 pub fn skip_level_manager_name(user: &User) -> Option<String> {
-    todo!("Exercise 2.4")
+    let managers_manager = user.manager.as_ref()?.manager.as_ref();
+    managers_manager.map(|f| f.name.clone())
 }
 
 /// **Exercise 2.5**: parse a port number from text like `" 8080 "`.
@@ -106,7 +111,7 @@ pub fn skip_level_manager_name(user: &User) -> Option<String> {
 /// Hint: `.trim()`, `.parse::<u16>()` returns a `Result`; `.ok()` converts it to an `Option`.
 /// `.filter(|p| ...)` keeps the value only if the condition holds.
 pub fn parse_port(text: &str) -> Option<u16> {
-    todo!("Exercise 2.5")
+    text.trim().parse::<u16>().ok().filter(|&p| p != 0)
 }
 
 // ───────────────────────────── Tests ─────────────────────────────
