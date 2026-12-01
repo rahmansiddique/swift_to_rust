@@ -3,6 +3,8 @@
 Learn Rust by mapping it onto what you already know from Swift.
 Five lessons, 20 exercises, each checked by tests.
 
+![Swift vs Rust benchmarks: Rust was faster in 4 of 4 benchmarks, up to 1.6× faster with half the peak memory on binary trees](assets/swift-vs-rust.png)
+
 ## How it works
 
 ```bash
@@ -22,8 +24,8 @@ If `cargo` isn't found in a terminal, run `. "$HOME/.cargo/env"`.
 
 | Lesson | Topic | Swift idea it maps to | Done |
 |---|---|---|---|
-| 1 | `src/lesson1_structs_enums.rs` | `struct`, `enum`, `switch` | ☐ |
-| 2 | `src/lesson2_optionals.rs` | `?`, `if let`, `guard let`, `??` | ☐ |
+| 1 | `src/lesson1_structs_enums.rs` | `struct`, `enum`, `switch` | ✅ |
+| 2 | `src/lesson2_optionals.rs` | `?`, `if let`, `guard let`, `??` | ✅ |
 | 3 | `src/lesson3_traits.rs` | `protocol`, extensions, generics, `any` | ☐ |
 | 4 | `src/lesson4_errors.rs` | `throws`, `try`, `do/catch` | ☐ |
 | 5 | `src/lesson5_ownership.rs` | ARC, `inout` → ownership and borrowing | ☐ |
